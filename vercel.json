@@ -5,7 +5,7 @@
   "functions": {
     "api/index.py": {
       "maxDuration": 60,
-      "memory": 1024
+      "excludeFiles": "{tests/**,docs/**,reports/**,frontend/**,backend/scripts/**,backend/creditsetu.db}"
     }
   },
   "rewrites": [
