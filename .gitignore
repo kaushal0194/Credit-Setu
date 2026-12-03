@@ -1,0 +1,25 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+!frontend/.env.example
+!backend/.env.example
+service-account*.json
+firebase-adminsdk*.json
+*.pem
+*.key
+*.db
+*.db.bak
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.venv_win/
+
+# Frontend build & dependencies
+frontend/node_modules/
+frontend/dist/

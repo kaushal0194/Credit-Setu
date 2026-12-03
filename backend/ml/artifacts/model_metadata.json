@@ -1,0 +1,95 @@
+{
+  "model_version": "1.0",
+  "feature_schema_version": "1.0",
+  "training_timestamp": "2026-12-03T19:30:36.129730",
+  "random_seed": 42,
+  "feature_count": 33,
+  "dataset_disclosure": "DISCLOSURE: Synthetic prototype dataset generated for pipeline validation. It does NOT represent real-world credit outcomes or default data.",
+  "partition_sizes": {
+    "train_samples": 210,
+    "train_user_count": 210,
+    "validation_samples": 45,
+    "validation_user_count": 45,
+    "test_samples": 45,
+    "test_user_count": 45,
+    "user_leakage_prevented": true
+  },
+  "feature_names": [
+    "total_income",
+    "income_transaction_count",
+    "average_income_per_transaction",
+    "average_monthly_income",
+    "income_frequency_per_month",
+    "active_inflow_months",
+    "zero_inflow_months",
+    "income_coefficient_of_variation",
+    "total_expense",
+    "expense_transaction_count",
+    "average_expense_per_transaction",
+    "average_monthly_expense",
+    "expense_to_income_ratio",
+    "high_expense_period_ratio",
+    "net_cash_flow",
+    "average_balance",
+    "minimum_balance",
+    "ending_balance",
+    "cash_buffer_ratio",
+    "inflow_growth_trend_proxy",
+    "transaction_volume_trend_proxy",
+    "net_cash_flow_trend_encoded",
+    "unique_counterparty_count",
+    "incoming_counterparty_count",
+    "outgoing_counterparty_count",
+    "bi_directional_counterparty_count",
+    "incoming_degree",
+    "outgoing_degree",
+    "raw_total_degree",
+    "total_graph_amount",
+    "total_incoming_amount",
+    "total_outgoing_amount",
+    "max_single_counterparty_volume"
+  ],
+  "xgboost_model": {
+    "name": "xgboost_behavioral_v1",
+    "artifact_file": "xgboost_behavioral_v1.joblib",
+    "hyperparameters": {
+      "n_estimators": 50,
+      "max_depth": 3,
+      "learning_rate": 0.1,
+      "random_state": 42,
+      "eval_metric": "logloss"
+    },
+    "validation_metrics": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0
+    },
+    "test_metrics": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0
+    }
+  },
+  "isolation_forest_model": {
+    "name": "isolation_forest_behavioral_v1",
+    "artifact_file": "isolation_forest_behavioral_v1.joblib",
+    "hyperparameters": {
+      "n_estimators": 100,
+      "contamination": 0.1,
+      "random_state": 42
+    },
+    "test_metrics": {
+      "total_test_samples": 45,
+      "anomaly_count": 10,
+      "anomaly_percentage": 22.22,
+      "score_mean": 0.0224,
+      "score_min": -0.0455,
+      "score_max": 0.0963
+    },
+    "threshold_explanation": "contamination=0.1 sets training decision boundary threshold tau. On unseen test set X_test, observed anomaly percentage reflects test sample distribution relative to fixed threshold tau."
+  }
+}

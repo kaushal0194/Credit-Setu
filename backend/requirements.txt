@@ -1,0 +1,29 @@
+# CreditSetu Backend – Dependencies
+
+# --- Phase 1: Core API Framework & Testing ---
+fastapi==0.111.1
+uvicorn[standard]==0.30.1
+gunicorn==22.0.0
+python-dotenv==1.0.1
+pytest==8.2.2
+httpx==0.27.0
+
+# --- Phase 2: Authentication & Database ---
+sqlalchemy==2.0.31
+passlib[bcrypt]==1.7.4
+python-jose[cryptography]==3.3.0
+python-multipart==0.0.9
+email-validator==2.2.0
+bcrypt==4.1.3
+
+# --- Firebase & Cloud Firestore ---
+firebase-admin==6.5.0
+google-cloud-firestore==2.17.0
+
+# --- Phase 6 & 8: ML & Explainability ---
+numpy==1.26.4
+pandas==2.2.2
+scikit-learn==1.5.1
+xgboost==2.1.1
+shap==0.46.0
+joblib==1.4.2

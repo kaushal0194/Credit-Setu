@@ -1,0 +1,8 @@
+transaction_id,transaction_date,transaction_type,amount,description,balance_after_transaction
+TXN_1001,2026-09-01 10:30:00,CREDIT,15000.00,UPI Received from Vendor A,15000.00
+TXN_1002,2026-09-02 14:15:00,DEBIT,2500.00,Shop Inventory Purchase,12500.00
+TXN_1003,2026-09-05 09:00:00,CREDIT,8500.00,Daily Store Sales Deposit,21000.00
+TXN_1004,2026-09-10 18:45:00,DEBIT,4200.00,Electricity and Utility Payment,16800.00
+TXN_1005,2026-09-15 11:20:00,CREDIT,12000.00,UPI Merchant Payout,28800.00
+TXN_1006,2026-09-20 16:10:00,DEBIT,1500.00,Mobile Data and Recharge,27300.00
+TXN_1007,2026-09-25 19:30:00,CREDIT,9500.00,Customer QR Code Payment,36800.00

@@ -1,0 +1,720 @@
+/* CreditSetu Comprehensive Editorial & Bento Grid CSS */
+
+/* Main Container Layout */
+.app-wrapper {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px 24px 40px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* 1. FLOATING PILL NAVIGATION */
+.navbar-pill {
+  position: sticky;
+  top: 16px;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-pill);
+  padding: 8px 16px 8px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+}
+
+.brand-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.brand-dot {
+  width: 12px;
+  height: 12px;
+  background-color: var(--accent-red);
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.brand-text {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-main);
+  text-transform: uppercase;
+}
+
+.brand-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: #EAE8E3;
+  padding: 2px 8px;
+  border-radius: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-item {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  transition: all 0.2s ease;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-item:hover, .nav-item.active {
+  color: var(--text-main);
+  background: #EAE8E3;
+}
+
+.nav-cta-btn {
+  background: var(--accent-red);
+  color: #FFFFFF !important;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-cta-btn:hover {
+  background: var(--accent-red-dark);
+  transform: translateY(-1px);
+}
+
+.nav-secondary-btn {
+  background: #FFFFFF;
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-pill);
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-secondary-btn:hover {
+  background: #EAE8E3;
+}
+
+/* 2. BENTO CARDS BASE */
+.bento-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  padding: 32px;
+  box-shadow: var(--shadow-subtle);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bento-card:hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.05);
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-red);
+  margin-bottom: 12px;
+  display: inline-block;
+}
+
+.bento-card-title {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.bento-card-desc {
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* 3. ASYMMETRIC BENTO HERO GRID */
+.bento-hero-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 20px;
+  margin-top: 12px;
+}
+
+.hero-large-statement {
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 440px;
+}
+
+.hero-headline {
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--text-main);
+  margin-bottom: 20px;
+}
+
+.hero-headline span.accent {
+  color: var(--accent-red);
+}
+
+.hero-supporting-text {
+  font-size: 16px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 28px;
+  max-width: 480px;
+}
+
+.hero-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-score-card {
+  background: linear-gradient(135deg, #151515 0%, #262626 100%);
+  color: #FFFFFF;
+  justify-content: space-between;
+}
+
+.hero-score-card .eyebrow {
+  color: #F87171;
+}
+
+.hero-score-card .bento-card-title {
+  color: #FFFFFF;
+}
+
+.score-hero-display {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.score-big-num {
+  font-size: 72px;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.score-max-num {
+  font-size: 24px;
+  color: #9CA3AF;
+  font-weight: 600;
+}
+
+.hero-pillar-mini-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.mini-pillar-item {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 10px 14px;
+}
+
+.mini-pillar-name {
+  font-size: 11px;
+  color: #9CA3AF;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mini-pillar-val {
+  font-size: 18px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-top: 2px;
+}
+
+.hero-behavior-card {
+  background: #FFFFFF;
+  justify-content: space-between;
+}
+
+.behavior-indicator-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.behavior-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #F4F3F0;
+  border-radius: 16px;
+}
+
+.behavior-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.behavior-val {
+  font-size: 14px;
+  font-weight: 700;
+  font-family: monospace;
+  color: var(--accent-red-dark);
+}
+
+/* 4. ASYMMETRIC SECONDARY BENTO GRID */
+.bento-features-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  gap: 20px;
+}
+
+/* 5. DARK EDITORIAL SECTION */
+.dark-editorial-section {
+  background: var(--dark-bg);
+  color: #FFFFFF;
+  border-radius: 36px;
+  padding: 64px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.dark-headline {
+  font-size: clamp(2.5rem, 4.5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.05;
+  color: #FFFFFF;
+  letter-spacing: -0.03em;
+  max-width: 800px;
+}
+
+.dark-subtext {
+  font-size: 18px;
+  color: #A3A3A3;
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+.dark-cta-btn {
+  background: #FFFFFF;
+  color: var(--dark-bg) !important;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 14px 32px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  text-decoration: none;
+}
+
+.dark-cta-btn:hover {
+  background: #EAE8E3;
+  transform: translateY(-2px);
+}
+
+/* 6. PILL BUTTON STYLING */
+.btn-pill-primary {
+  background: var(--accent-red);
+  color: #FFFFFF !important;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-pill-primary:hover:not(:disabled) {
+  background: var(--accent-red-dark);
+  transform: translateY(-1px);
+}
+
+.btn-pill-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-pill-secondary {
+  background: #FFFFFF;
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-pill);
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-pill-secondary:hover:not(:disabled) {
+  background: #F4F3F0;
+  border-color: #C2C0BA;
+}
+
+/* 7. DASHBOARD BENTO CARDS */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.pillar-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.pillar-card {
+  background: #F4F3F0;
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pillar-name {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.pillar-score {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 8px 0;
+}
+
+.pillar-weight {
+  font-size: 11px;
+  color: var(--accent-red);
+  font-weight: 700;
+}
+
+/* 8. TABLE REDESIGN */
+.table-container-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.tx-table-editorial {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+
+.tx-table-editorial th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.tx-table-editorial td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #F4F3F0;
+  color: var(--text-main);
+}
+
+.tx-table-editorial tr:last-child td {
+  border-bottom: none;
+}
+
+.status-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.status-tag.credit, .status-tag.approved {
+  background: #DCFCE7;
+  color: #15803D;
+}
+
+.status-tag.debit, .status-tag.rejected {
+  background: #FEE2E2;
+  color: #B91C1C;
+}
+
+.status-tag.submitted, .status-tag.under_review {
+  background: #FEF3C7;
+  color: #B45309;
+}
+
+/* 9. CREDITBOT REDESIGN */
+.creditbot-container {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 1000;
+}
+
+.creditbot-launcher {
+  background: var(--accent-red);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 14px 24px;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 10px 25px rgba(229, 57, 53, 0.4);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.creditbot-launcher:hover {
+  background: var(--accent-red-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(229, 57, 53, 0.5);
+}
+
+.creditbot-window {
+  position: fixed;
+  bottom: 96px;
+  right: 28px;
+  width: 420px;
+  max-width: calc(100vw - 32px);
+  height: 580px;
+  max-height: calc(100vh - 120px);
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: 28px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1000;
+}
+
+.creditbot-header {
+  background: var(--dark-bg);
+  color: #FFFFFF;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bot-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.bot-subtitle {
+  font-size: 11px;
+  color: #A3A3A3;
+  margin: 2px 0 0 0;
+}
+
+.creditbot-body {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #F4F3F0;
+}
+
+.chat-bubble.bot {
+  background: #FFFFFF;
+  color: #151515;
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  border-bottom-left-radius: 4px;
+}
+
+.chat-bubble.user {
+  background: var(--accent-red);
+  color: #FFFFFF;
+  border-radius: 18px;
+  border-bottom-right-radius: 4px;
+}
+
+.creditbot-input-form {
+  padding: 12px 16px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  gap: 10px;
+}
+
+/* 10. FOOTER REDESIGN */
+.dark-footer {
+  background: var(--dark-bg);
+  color: #FFFFFF;
+  border-radius: 36px;
+  padding: 48px 40px 32px 40px;
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.footer-brand {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+}
+
+.footer-desc {
+  font-size: 14px;
+  color: #A3A3A3;
+  max-width: 400px;
+  margin-top: 8px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+}
+
+.footer-link {
+  color: #A3A3A3;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: #FFFFFF;
+}
+
+.footer-bottom {
+  border-top: 1px solid #262626;
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #737373;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* 11. RESPONSIVE BREAKPOINTS */
+@media (max-width: 1024px) {
+  .bento-hero-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero-large-statement {
+    grid-column: span 2;
+    min-height: auto;
+  }
+  .bento-features-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pillar-bento-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-wrapper {
+    padding: 12px;
+  }
+  .bento-hero-grid, .bento-features-grid, .pillar-bento-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-large-statement {
+    grid-column: span 1;
+  }
+  .hero-headline {
+    font-size: 2.4rem;
+  }
+  .navbar-pill {
+    padding: 8px 16px;
+  }
+  .nav-links {
+    display: none;
+  }
+  .dark-editorial-section {
+    padding: 32px 20px;
+    border-radius: 24px;
+  }
+  .dark-headline {
+    font-size: 2rem;
+  }
+}

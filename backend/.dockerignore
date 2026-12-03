@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+.env
+creditsetu.db
+*.sqlite
+*.sqlite3
+*.json.bak
+service-account*.json
+firebase-adminsdk*.json
