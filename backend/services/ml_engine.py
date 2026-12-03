@@ -13,7 +13,6 @@ import joblib
 import numpy as np
 import pandas as pd
 from typing import Dict, List, Optional, Tuple
-from sqlalchemy.orm import Session
 
 from services.feature_engineering import extract_user_features
 from services.graph_engine import extract_transaction_graph
@@ -33,7 +32,7 @@ def encode_net_cash_flow_trend(trend_str: Optional[str]) -> float:
 
 
 def build_user_feature_vector(
-    db: Session,
+    db,
     user_id: str,
     as_of_date_str: Optional[str] = None,
 ) -> Tuple[Dict, np.ndarray, str, Dict]:
@@ -137,7 +136,7 @@ def load_model_artifacts():
 
 
 def predict_user_ml_outputs(
-    db: Session,
+    db,
     user_id: str,
     as_of_date_str: Optional[str] = None,
 ) -> Dict:

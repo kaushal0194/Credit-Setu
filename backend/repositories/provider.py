@@ -27,7 +27,7 @@ def get_repo(request: Request = None) -> Generator[Any, None, None]:
         )
 
     # Support existing Phase 2-8 test suites that override `db.database.get_db`
-    if env != "production" and request is not None:
+    if env != "production" and request is not None and request.app.dependency_overrides:
         from db.database import get_db
 
         override_fn = request.app.dependency_overrides.get(get_db)

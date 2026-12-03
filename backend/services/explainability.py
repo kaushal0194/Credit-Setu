@@ -22,7 +22,6 @@ from typing import Dict, List, Optional
 import numpy as np
 import pandas as pd
 import shap
-from sqlalchemy.orm import Session
 
 from services.feature_engineering import extract_user_features
 from services.ml_engine import (
@@ -76,7 +75,7 @@ def get_shap_explainer():
 
 
 def generate_shap_explanation(
-    db: Session,
+    db,
     user_id: str,
     as_of_date_str: Optional[str] = None,
 ) -> Dict:
@@ -169,7 +168,7 @@ def generate_shap_explanation(
 
 
 def generate_counterfactual_analysis(
-    db: Session,
+    db,
     user_id: str,
     as_of_date_str: Optional[str] = None,
 ) -> Dict:

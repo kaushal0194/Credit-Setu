@@ -27,7 +27,6 @@ Engineering Assumptions / Prototype Design Decisions:
 """
 
 from typing import Dict, Optional
-from sqlalchemy.orm import Session
 
 from services.feature_engineering import extract_user_features
 from services.graph_engine import extract_transaction_graph
@@ -233,7 +232,7 @@ def compute_business_growth_pillar(p4_gro: Dict) -> float:
 
 
 def calculate_credit_health_score(
-    db: Session,
+    db,
     user_id: str,
     as_of_date_str: Optional[str] = None,
 ) -> Dict:
