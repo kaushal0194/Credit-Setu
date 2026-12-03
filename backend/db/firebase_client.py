@@ -1,15 +1,19 @@
 """
-CreditSetu Firebase Admin SDK Client
-====================================
-Initializes Firebase Admin SDK and Cloud Firestore client for project `creditsetu11`.
+CreditSetu Cloud Firestore Client
+=================================
+Initializes Cloud Firestore client directly via `google-cloud-firestore` and
+`google-auth` for project `creditsetu11` (without `firebase-admin` / `google-api-python-client`
+bundle overhead).
 
 Credential resolution:
-  1. If GOOGLE_APPLICATION_CREDENTIALS is set to a valid file path (outside Git),
-     uses that service account JSON certificate (local development).
-  2. Otherwise uses Google Application Default Credentials (ADC), which works
-     automatically on Google Cloud Run or with `gcloud auth application-default login`.
+  1. If FIREBASE_SERVICE_ACCOUNT_JSON is set (raw JSON or base64-encoded JSON),
+     uses `google.oauth2.service_account.Credentials.from_service_account_info`.
+  2. Else if GOOGLE_APPLICATION_CREDENTIALS is set to a valid file path (outside Git),
+     uses `google.oauth2.service_account.Credentials.from_service_account_file`.
+  3. Otherwise uses Google Application Default Credentials (`google.auth.default()`),
+     which works automatically on GCP or with `gcloud auth application-default login`.
 
-Never hardcodes credentials. Never silently falls back to SQLite in production.
+Never hardcodes credentials. Never logs secrets. Never falls back to SQLite in production.
 """
 
 import base64
@@ -17,15 +21,17 @@ import json
 import os
 from typing import Optional
 
-import firebase_admin
-from firebase_admin import credentials, firestore
-from google.cloud.firestore_v1 import Client as FirestoreClient
+import google.auth
 from dotenv import load_dotenv
+from google.cloud import firestore
+from google.cloud.firestore_v1 import Client as FirestoreClient
+from google.oauth2 import service_account
 
 load_dotenv()
 
 DEFAULT_PROJECT_ID = "creditsetu11"
 DEFAULT_DATABASE_ID = "(default)"
+FIRESTORE_SCOPES = ("https://www.googleapis.com/auth/datastore",)
 
 _firestore_client: Optional[FirestoreClient] = None
 
@@ -57,31 +63,29 @@ def _parse_service_account_json(raw_value: str) -> dict:
         ) from exc
 
 
-def init_firebase_app() -> firebase_admin.App:
-    """Initializes and returns the singleton Firebase Admin App."""
-    try:
-        return firebase_admin.get_app()
-    except ValueError:
-        pass
-
-    cfg = get_firebase_config()
-    cred_path = cfg["credentials_path"]
+def _resolve_credentials():
+    """Resolves Google Cloud credentials for Firestore without exposing secrets."""
     cred_json_raw = os.getenv("FIREBASE_SERVICE_ACCOUNT_JSON", "").strip()
-    options = {"projectId": cfg["project_id"]}
+    cred_path = os.getenv("GOOGLE_APPLICATION_CREDENTIALS", "").strip()
 
     if cred_json_raw:
-        cred = credentials.Certificate(_parse_service_account_json(cred_json_raw))
-    elif cred_path:
+        info = _parse_service_account_json(cred_json_raw)
+        return service_account.Credentials.from_service_account_info(
+            info, scopes=FIRESTORE_SCOPES
+        )
+
+    if cred_path:
         if not os.path.isfile(cred_path):
             raise RuntimeError(
                 f"GOOGLE_APPLICATION_CREDENTIALS file not found: '{cred_path}'. "
                 "Provide a valid service account JSON path outside the Git repository."
             )
-        cred = credentials.Certificate(cred_path)
-    else:
-        cred = credentials.ApplicationDefault()
+        return service_account.Credentials.from_service_account_file(
+            cred_path, scopes=FIRESTORE_SCOPES
+        )
 
-    return firebase_admin.initialize_app(cred, options=options)
+    creds, _ = google.auth.default(scopes=FIRESTORE_SCOPES)
+    return creds
 
 
 def get_firestore_client() -> FirestoreClient:
@@ -94,13 +98,10 @@ def get_firestore_client() -> FirestoreClient:
         return _firestore_client
 
     cfg = get_firebase_config()
-    app = init_firebase_app()
-
-    # Use database_id if non-default, or pass explicitly when supported
-    db_id = cfg["database_id"]
-    if db_id and db_id != "(default)":
-        _firestore_client = firestore.client(app=app, database_id=db_id)
-    else:
-        _firestore_client = firestore.client(app=app)
-
+    creds = _resolve_credentials()
+    _firestore_client = firestore.Client(
+        project=cfg["project_id"],
+        database=cfg["database_id"],
+        credentials=creds,
+    )
     return _firestore_client
